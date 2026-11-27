@@ -11,7 +11,8 @@ function append() {
     const label = document.createElement('p'); label.className = 'eyebrow'; label.textContent = 'THE AMAZON COLLECTION';
     const title = document.createElement('h3'); title.textContent = list.title;
     const link = document.createElement('a'); link.href = list.url; link.textContent = 'Open list on Amazon'; link.target = '_blank'; link.rel = 'sponsored noopener noreferrer'; link.setAttribute('aria-label', `Open ${list.title} on Amazon (new tab)`);
-    body.append(label, title, link); card.append(img, body); grid.append(card);
+    const imageLink = document.createElement('a'); imageLink.className = 'card-image-link'; imageLink.href = list.url; imageLink.target = '_blank'; imageLink.rel = 'sponsored noopener noreferrer'; imageLink.setAttribute('aria-label', `Open ${list.title} on Amazon (new tab)`); imageLink.append(img);
+    body.append(label, title, link); card.append(imageLink, body); grid.append(card);
   }
   shown += next.length; more.hidden = shown >= lists.length;
   status.textContent = lists.length === 0 ? 'New collections are on the way. Check back soon.' : shown === lists.length ? 'You’re all caught up. More good finds to come.' : `Showing ${shown} of ${lists.length} lists`;
