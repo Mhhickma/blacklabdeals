@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "git": {
-    "deploymentEnabled": false
+    "deploymentEnabled": true
   },
   "builds": [
     {
@@ -48,13 +48,31 @@
       ]
     }
   ],
-  "routes": [
-    { "src": "/", "dest": "/index.html" },
-    { "src": "/categories", "dest": "/categories/index.html" },
-    { "src": "/categories/", "dest": "/categories/index.html" },
-    { "src": "/about", "dest": "/about/index.html" },
-    { "src": "/about/", "dest": "/about/index.html" },
-    { "src": "/search.html", "dest": "/search.html" },
-    { "src": "/(.*)", "dest": "/$1" }
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/categories",
+      "destination": "/#collections",
+      "permanent": true
+    },
+    {
+      "source": "/categories/",
+      "destination": "/#collections",
+      "permanent": true
+    },
+    {
+      "source": "/search.html",
+      "destination": "/#collections",
+      "permanent": true
+    }
   ]
 }
